@@ -475,6 +475,7 @@ openshift/
   03-rhokp-mcp-server-hpa.yaml, 04-rhokp-vpa.yaml, 05-rhokp-pdb.yaml  # scaling + disruption budget
   README.md                   # walkthrough for the numbered manifests
   kustomize/                  # same stack as a kustomize base for the Argo ApplicationSet
+    components/link-rewrite/  # opt-in httpd sidecar: rewrites access.redhat.com links to your RHOKP host
   dashboards/                 # Grafana dashboard ConfigMaps (okp-mcp, SLO)
 ```
 
@@ -543,3 +544,8 @@ podman run --rm --userns=keep-id -v "$PWD":/repo:ro,Z -w /repo \
   (upstream points it at `redhat-user-workloads`); drop that once upstream fixes it.
 - Never reference `quay.io/redhat-user-workloads/...` in docs or manifests. It is Konflux's
   internal build output, not a release channel.
+- `openshift/kustomize/components/link-rewrite/` pins `registry.access.redhat.com/ubi9/httpd-24`
+  by tag and digest in `deployment-patch.yaml`, but Renovate does not track it
+  (`renovate-fork.js` covers only the two OKP images), so bump it by hand. The component is
+  off by default; it exists because okp-mcp hardcodes `https://access.redhat.com` in its
+  links. Retire it once okp-mcp has a native link-base setting.

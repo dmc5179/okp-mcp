@@ -1,0 +1,43 @@
+# httpd config for the link-rewrite sidecar in the rhokp-mcp-server pod.
+#
+# okp-mcp returns document links on https://access.redhat.com, which a
+# disconnected cluster cannot reach. The sidecar takes over port 8000 in the pod
+# and rewrites those links to the RHOKP web server you expose (for example a
+# Route to the RHOKP Service on 8080/8443). It rewrites them back in requests so
+# get_document still resolves a link the model passes in. okp-mcp itself moves to
+# 127.0.0.1:8001 (see deployment-patch.yaml).
+#
+# Set DOC_LINK_BASE below to the scheme and host of your RHOKP web server. It is
+# the only line to change.
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: okp-mcp-link-rewrite
+  namespace: rhokp-server
+data:
+  zz-okp-link-rewrite.conf: |
+    Define DOC_LINK_BASE https://docs.mydomain.com
+
+    # mod_substitute is loaded by the base image; mod_sed is not.
+    LoadModule sed_module modules/mod_sed.so
+
+    Listen 8000
+    <VirtualHost *:8000>
+        ProxyPreserveHost On
+        ProxyPass        /mcp http://127.0.0.1:8001/mcp flushpackets=on
+        ProxyPassReverse /mcp http://127.0.0.1:8001/mcp
+
+        <Location /mcp>
+            # Responses: access.redhat.com -> your RHOKP host. The n flag
+            # matches a fixed string, so the dots must not be escaped.
+            AddOutputFilterByType SUBSTITUTE text/event-stream application/json
+            Substitute "s|https://access.redhat.com|${DOC_LINK_BASE}|n"
+            # Requests: your RHOKP host -> access.redhat.com, so get_document
+            # resolves links the model passes back.
+            SetInputFilter Sed
+            InputSed "s|${DOC_LINK_BASE}|https://access.redhat.com|g"
+            # Keep the backend from compressing, or the substitution sees no text.
+            RequestHeader unset Accept-Encoding
+        </Location>
+    </VirtualHost>

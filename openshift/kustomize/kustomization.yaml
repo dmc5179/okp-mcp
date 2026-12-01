@@ -1,3 +1,4 @@
+---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
@@ -20,6 +21,12 @@ labels:
   - pairs:
       app.kubernetes.io/part-of: rhokp
     includeSelectors: false
+
+# Disconnected clusters: uncomment to rewrite okp-mcp's access.redhat.com links
+# to your own RHOKP web server, then set DOC_LINK_BASE in
+# components/link-rewrite/configmap.yaml. See ../README.md.
+# components:
+#   - components/link-rewrite
 
 # Secret must be provisioned out-of-band (ExternalSecrets, SealedSecrets, or
 # Vault). See rhokp-deployment.yaml for the expected secret name and key.

@@ -1,0 +1,50 @@
+# Strategic merge patch for the rhokp-mcp-server Deployment. Adds the
+# link-rewrite sidecar and moves okp-mcp to 127.0.0.1:8001 so the sidecar can
+# own port 8000. Containers, env and volumes merge by name, so the Service,
+# Route and OLSConfig URL stay unchanged.
+#
+# The rhokp-mcp container keeps its "containerPort: 8000" entry. That is only a
+# declaration: the sidecar answers on 8000, and the Service and Route target the
+# number 8000, so traffic reaches the sidecar.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rhokp-mcp-server
+spec:
+  template:
+    spec:
+      containers:
+        - name: rhokp-mcp
+          env:
+            - name: MCP_PORT
+              value: "8001"
+            - name: MCP_HOST
+              value: "127.0.0.1"
+        - name: link-rewrite
+          # Pinned by digest like the other customer-facing images. Mirror it
+          # for disconnected clusters.
+          image: registry.access.redhat.com/ubi9/httpd-24:1-1796114658@sha256:6dd26c085de2ce7c2e3afe15eb2e25a18ad17ff108a18b2678849c246c90e10b
+          readinessProbe:
+            tcpSocket:
+              port: 8000
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: link-rewrite-conf
+              mountPath: /etc/httpd/conf.d/zz-okp-link-rewrite.conf
+              subPath: zz-okp-link-rewrite.conf
+              readOnly: true
+      volumes:
+        - name: link-rewrite-conf
+          configMap:
+            name: okp-mcp-link-rewrite

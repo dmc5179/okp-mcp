@@ -1,0 +1,16 @@
+# Opt-in component: rewrite okp-mcp's document links to your own RHOKP web
+# server for disconnected clusters. Enable it from ../../kustomization.yaml:
+#
+#   components:
+#     - components/link-rewrite
+#
+# Then set DOC_LINK_BASE in configmap.yaml. See ../../../README.md.
+---
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+resources:
+  - configmap.yaml
+
+patches:
+  - path: deployment-patch.yaml
