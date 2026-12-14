@@ -5,11 +5,14 @@ name: Renovate (fork image pins)
 # knowledge bridge publishes a new build. Config: .github/renovate-fork.js.
 #
 # Required repository secrets:
-#   RENOVATE_TOKEN        fine-grained PAT for this repo: Contents + Pull requests
-#                         read/write. Not GITHUB_TOKEN: PRs it opens don't trigger CI.
-#   RH_REGISTRY_USERNAME  registry.redhat.io service account
-#   RH_REGISTRY_PASSWORD  (https://access.redhat.com/terms-based-registry/); needed
-#                         because registry.redhat.io refuses anonymous tag listing.
+#   RENOVATE_TOKEN               fine-grained PAT for this repo: Contents + Pull
+#                                requests read/write. Not GITHUB_TOKEN: PRs it opens
+#                                don't trigger CI.
+#   REGISTRY_REDHAT_IO_USERNAME  registry.redhat.io service account
+#   REGISTRY_REDHAT_IO_PASSWORD  (https://access.redhat.com/terms-based-registry/);
+#                                needed because registry.redhat.io refuses anonymous
+#                                tag listing. The same two secrets also let the
+#                                Functional Tests job pull the OKP image.
 
 on:
   schedule:
@@ -35,8 +38,8 @@ jobs:
         with:
           configurationFile: .github/renovate-fork.js
           token: ${{ secrets.RENOVATE_TOKEN }}
-          env-regex: "^(?:RENOVATE_\\w+|LOG_LEVEL|RH_REGISTRY_USERNAME|RH_REGISTRY_PASSWORD)$"
+          env-regex: "^(?:RENOVATE_\\w+|LOG_LEVEL|REGISTRY_REDHAT_IO_USERNAME|REGISTRY_REDHAT_IO_PASSWORD)$"
         env:
           LOG_LEVEL: info
-          RH_REGISTRY_USERNAME: ${{ secrets.RH_REGISTRY_USERNAME }}
-          RH_REGISTRY_PASSWORD: ${{ secrets.RH_REGISTRY_PASSWORD }}
+          REGISTRY_REDHAT_IO_USERNAME: ${{ secrets.REGISTRY_REDHAT_IO_USERNAME }}
+          REGISTRY_REDHAT_IO_PASSWORD: ${{ secrets.REGISTRY_REDHAT_IO_PASSWORD }}

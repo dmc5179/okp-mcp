@@ -511,7 +511,7 @@ so amd64 and arm64 both resolve. Do not trust `latest` to be the newest build.
 `workflow_dispatch`) with `.github/renovate-fork.js`, opening one grouped "OKP images" PR.
 That config ignores the upstream `renovate.json` and its org preset and disables every
 dependency except the two images above, so it never duplicates upstream's dependency PRs.
-It needs repo secrets `RENOVATE_TOKEN`, `RH_REGISTRY_USERNAME`, `RH_REGISTRY_PASSWORD`
+It needs repo secrets `RENOVATE_TOKEN`, `REGISTRY_REDHAT_IO_USERNAME`, `REGISTRY_REDHAT_IO_PASSWORD`
 (registry.redhat.io refuses anonymous tag listing). Both tag schemes use `regex:`
 versioning; plain docker versioning would read the build timestamp as an incompatible
 suffix and never propose an update.
@@ -522,7 +522,7 @@ container):
 ```bash
 A=$(jq -r '.auths["registry.redhat.io"].auth' ~/.docker/config.json | base64 -d)
 podman run --rm --userns=keep-id -v "$PWD":/repo:ro,Z -w /repo \
-  -e RH_REGISTRY_USERNAME="${A%%:*}" -e RH_REGISTRY_PASSWORD="${A#*:}" \
+  -e REGISTRY_REDHAT_IO_USERNAME="${A%%:*}" -e REGISTRY_REDHAT_IO_PASSWORD="${A#*:}" \
   -e RENOVATE_CONFIG_FILE=/repo/.github/renovate-fork.js -e RENOVATE_PLATFORM=local \
   -e RENOVATE_REPOSITORIES='[]' -e RENOVATE_DRY_RUN=lookup -e LOG_LEVEL=debug \
   ghcr.io/renovatebot/renovate:44

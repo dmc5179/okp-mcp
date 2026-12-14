@@ -8,7 +8,7 @@
 //
 // Both images live on registry.redhat.io, which requires credentials even to
 // list tags, so the workflow passes a registry service account in
-// RH_REGISTRY_USERNAME / RH_REGISTRY_PASSWORD.
+// REGISTRY_REDHAT_IO_USERNAME / REGISTRY_REDHAT_IO_PASSWORD.
 
 const RHOKP = "registry.redhat.io/offline-knowledge-portal/rhokp-rhel9";
 const RKB = "registry.redhat.io/rhel-cla/rhel-knowledge-bridge-rhel10";
@@ -28,8 +28,8 @@ module.exports = {
   hostRules: [
     {
       matchHost: "registry.redhat.io",
-      username: process.env.RH_REGISTRY_USERNAME,
-      password: process.env.RH_REGISTRY_PASSWORD,
+      username: process.env.REGISTRY_REDHAT_IO_USERNAME,
+      password: process.env.REGISTRY_REDHAT_IO_PASSWORD,
     },
   ],
 
