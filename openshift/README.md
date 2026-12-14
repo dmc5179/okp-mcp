@@ -7,7 +7,7 @@ https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single
 If using another namespace the subsequent yaml files need to be updated
 
 ```console
-oc new-app rhokp-server
+oc new-project rhokp-server
 ```
 
 2. Deploy RHOKP

@@ -11,10 +11,10 @@ kind: ImageSetConfiguration
 apiVersion: mirror.openshift.io/v2alpha1
 mirror:
   additionalImages:
-  # Red Hat Offline Knowledge Portal (Solr index + HTML mirror), tag 1.3.0-1793303796
-  - name: registry.redhat.io/offline-knowledge-portal/rhokp-rhel9@sha256:1ac156d35e14315011687c3740443e07d66c8d7d5be6839920cb2af7d8c65ce1
-  # OKP MCP server (RHEL CLA knowledge bridge), tag v1.0.2-1793868366
-  - name: registry.redhat.io/rhel-cla/rhel-knowledge-bridge-rhel10@sha256:99fd47d068c6b99db3068a7276c80e1d0bf98d3a1e908cae2d23b2b4571f7086
+  # Red Hat Offline Knowledge Portal (Solr index + HTML mirror), tag 1.4.0-1796834220
+  - name: registry.redhat.io/offline-knowledge-portal/rhokp-rhel9@sha256:0d0816f1891407ed72d3448c115d52cf710171565eba3c61a7048835e445c4ab
+  # OKP MCP server (RHEL CLA knowledge bridge), tag v1.0.2-1797243525
+  - name: registry.redhat.io/rhel-cla/rhel-knowledge-bridge-rhel10@sha256:7380f1fdc480b0e552063cdd8e2240e1cfd43089dc38192e3e89309ecf385cf6
 ```
 
 These are the same digests pinned in `openshift/kustomize/kustomization.yaml`,
@@ -24,8 +24,8 @@ These are the same digests pinned in `openshift/kustomize/kustomization.yaml`,
 
 ## Finding the digest for a release
 
-Each release is published under a version-build tag (`1.3.0-1793303796`,
-`v1.0.2-1793868366`), a bare build-date tag, and sometimes `latest`. Do not assume `latest`
+Each release is published under a version-build tag (`1.4.0-1796834220`,
+`v1.0.2-1797243525`), a bare build-date tag, and sometimes `latest`. Do not assume `latest`
 is the newest build: on 2026-11-06, `rhel-knowledge-bridge-rhel10:latest` still pointed at
 `v1.0.2-1793868344` while `v1.0.2-1793868366` was already published. To pin a release:
 
@@ -52,7 +52,7 @@ supported build of this server, the one the RHEL CLA installer
 
 It is built from the same pipeline as the RHEL Lightspeed team's
 `quay.io/redhat-services-prod/rhel-lightspeed-tenant/rhel-knowledge-bridge` repository:
-`v1.0.2-1793868366` above has the same digest as that repository's `e36106a` (upstream
+`v1.0.2-1797243525` above has the same digest as that repository's `830bf42` (upstream
 commit) tag. The quay repository is fine for development but carries no version tags.
 
 Never pull from `quay.io/redhat-user-workloads/...`. That is Konflux's internal build

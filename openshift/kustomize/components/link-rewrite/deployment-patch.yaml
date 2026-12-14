@@ -24,7 +24,7 @@ spec:
         - name: link-rewrite
           # Pinned by digest like the other customer-facing images. Mirror it
           # for disconnected clusters.
-          image: registry.access.redhat.com/ubi9/httpd-24:1-1796114658@sha256:6dd26c085de2ce7c2e3afe15eb2e25a18ad17ff108a18b2678849c246c90e10b
+          image: registry.access.redhat.com/ubi9/httpd-24:1-1797222541@sha256:8ea056cc55cdb8afbb690a58553d1e8aa4bffcf8a3a62ca3ab7e20a7e41d275f
           readinessProbe:
             tcpSocket:
               port: 8000

@@ -15,14 +15,14 @@ podman run -d --pod okp --name redhat-okp \
   -e ACCESS_KEY=<your-access-key> \
   -e SOLR_JETTY_HOST=0.0.0.0 \
   -v okp-solr-data:/opt/solr/server/solr/portal/data \
-  registry.redhat.io/offline-knowledge-portal/rhokp-rhel9:1.3.0-1793303796
+  registry.redhat.io/offline-knowledge-portal/rhokp-rhel9:1.4.0-1796834220
 
 podman logs -f redhat-okp   # wait for "Started Solr server on port 8983"
 
 podman run -d --pod okp --name okp-mcp \
   -e MCP_TRANSPORT=streamable-http \
   -e MCP_SOLR_URL=http://localhost:8983 \
-  registry.redhat.io/rhel-cla/rhel-knowledge-bridge-rhel10:v1.0.2-1793868366
+  registry.redhat.io/rhel-cla/rhel-knowledge-bridge-rhel10:v1.0.2-1797243525
 ```
 
 The tags above are examples of pinned releases; see

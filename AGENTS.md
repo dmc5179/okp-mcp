@@ -485,8 +485,8 @@ Customer-facing manifests pin both images by **digest**, never by `:latest`:
 
 | Image | Tags look like |
 |-------|----------------|
-| `registry.redhat.io/offline-knowledge-portal/rhokp-rhel9` | `1.3.0-1793303796` |
-| `registry.redhat.io/rhel-cla/rhel-knowledge-bridge-rhel10` | `v1.0.2-1793868366` |
+| `registry.redhat.io/offline-knowledge-portal/rhokp-rhel9` | `1.4.0-1796834220` |
+| `registry.redhat.io/rhel-cla/rhel-knowledge-bridge-rhel10` | `v1.0.2-1797243525` |
 
 The MCP image is the product-shipped RHEL CLA build of this server, from the same pipeline
 as `quay.io/redhat-services-prod/.../rhel-knowledge-bridge` (identical digests per build),
