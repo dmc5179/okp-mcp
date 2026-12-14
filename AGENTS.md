@@ -531,11 +531,12 @@ podman run --rm --userns=keep-id -v "$PWD":/repo:ro,Z -w /repo \
 ### Exceptions, on purpose
 
 - Both quadlets float on `:latest` with `AutoUpdate=registry`, which only works with a tag.
-  `okp-mcp.container` uses `quay.io/redhat-services-prod/...` rather than registry.redhat.io
-  because `rhel-knowledge-bridge-rhel10:latest` has lagged the newest build (see
-  `docs/DISCONNECTED.md`). `okp-solr.container` pulls from registry.redhat.io, so the
-  auto-update timer needs a registry login that survives reboot (`quadlet/README.md`).
-  Comments in both quadlets show how to pin.
+  Both pull from registry.redhat.io (`okp-mcp.container` uses the supported
+  `rhel-cla/rhel-knowledge-bridge-rhel10`), so the auto-update timer needs a registry login
+  that survives reboot (`quadlet/README.md`). It used the quay copy until 2026-12-14 because
+  `rhel-knowledge-bridge-rhel10:latest` had lagged the newest build; by then both pointed at
+  the same digest. If it lags again, `quay.io/redhat-services-prod/...` is the identical
+  fallback. Comments in both quadlets show how to pin.
 - `okp-solr.container` reads the access key from the podman secret `rhokp_access_key`, as in
   the official RHOKP systemd guide. Every start re-extracts the image's encrypted index into
   the data volume (~30s), which is why an image update needs no volume reset.

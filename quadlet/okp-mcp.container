@@ -6,10 +6,12 @@ After=okp-solr.service
 Requires=okp-solr.service
 
 [Container]
+# The supported, product-shipped build (RHEL CLA). Pulling it needs a
+# registry.redhat.io login that survives reboot; see README.md.
 # Floating tag on purpose: AutoUpdate=registry only works with a tag, and
-# podman-auto-update.timer pulls each new upstream build. A digest-pinned
-# reference disables auto-update; use one where reproducibility matters more.
-Image=quay.io/redhat-services-prod/rhel-lightspeed-tenant/rhel-knowledge-bridge:latest
+# podman-auto-update.timer pulls each new build. A digest-pinned reference
+# disables auto-update; use one where reproducibility matters more.
+Image=registry.redhat.io/rhel-cla/rhel-knowledge-bridge-rhel10:latest
 ContainerName=okp-mcp
 Network=okp.network
 PublishPort=8000:8000
